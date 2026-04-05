@@ -1,0 +1,13 @@
+
+#### Mars 30th - April 5th 
+- **Practical accomplishments**
+  - Watched hours of videos and read a lot of manuals on what git and github is and how it works. 
+  - Set up a github repository both remote and local
+  - Started structuring this wiki
+- **Planning**
+   - Read through all the basic analyses and obtained a general understanding of the software needed for them
+   - Did not quite draft up the project plan yet but have done most of the needed research (in the form of a 10 page word document with notes, plans, ideas and links).
+
+#### April 6th - 12th
+
+   
