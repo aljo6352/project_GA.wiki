@@ -1,8 +1,8 @@
 
-#### April 6th - 12th
+### April 6th - 12th
 
 
-#### Mars 30th - April 5th 
+### Mars 30th - April 5th 
 - **Practical accomplishments**
   - Watched hours of videos and read a lot of manuals on what git and github is and how it works. 
   - Set up a github repository both remote and local
