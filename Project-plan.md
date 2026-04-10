@@ -1,5 +1,13 @@
+#Aims
+
+1) **Assemble chromosome 3 of the *Niphotrichum japonicum* genome.**
+2) **Find which genes are expressed differently between control samples and heat treated samples (42C, after 12 hours)**
+3) Analyze which functions these genes have in terms of GO tags
+4) Plot syntety between *Ceratodon purpureus*
+
+
 # Starting point/data available
-For chromosome 3 DNA of *Niphotrichum japonicum* I have access to:
+For chromosome 3 DNA of *N. japonicum* I have access to:
 
 - Paried-end Illumina reads (R1 and R2) in fastq.gz files
 - Clean nanopore reads in fastq.gz 
@@ -101,7 +109,6 @@ This step will generate some quantitative data and images about the quality of t
 *est. Running time:* < 15 mins.
 
 ### 2.6 Structural and functional annotation
-*Motivation:*
 
 *Software:* __!!BRAKER or eggNOGmapper!!__
 
@@ -169,7 +176,7 @@ After finding which genes are differently expressed we can perform an enrichment
 *Software:* The R package rrvgo (Sayols 2023)
 
 ### 4.2 Plot synteny with a related genome
-For a different analysis less related to the rest, mostly just for fun, i will plot syntety betwen _N. japonicum_ and _Ceratodon purpureus_
+For a different analysis less related to the rest, mostly just for fun, i will plot syntety betwen _N. japonicum_ and _C. purpureus_
 
 *Software:* Aretmis comparison tool ACT (Carver _et al._ 2005)
 
@@ -199,7 +206,52 @@ For a different analysis less related to the rest, mostly just for fun, i will p
 | - | slides deadline! | 25/5 12.00 |
 | - | presentations | 26/5 | 
 
+# Organization of data
 
+## Keeping the metadata
+I will collect all the metadata for all samples in an excel sheet based on the metadata available by the data collectors, mainly _Zhou et al._ (2023). This file will be saved as tsv or csv file and stored in the local and online repository. 
+
+## Organization of working directory
+This is a general example of how the directory can look. First a folder will contain the analysis output files (structured by steps, as numbered on this page). 
+
+
+```
+
+project_GA/
+├── analyses_output_files/
+│ ├── 01_preprocessing/
+│ │ ├── trimmomatic/
+│ │ ├── fastqc_raw/
+│ │ └── fastqc_trim/
+│ ├── 02_genome_assembly/
+│ │ ├── Canu/
+│ │ ├── BWA/
+│ │ ├── Pilon/
+│ │ └── Annotation_output/
+│ └── 03_differential_expression/
+│ │ ├── STAR/
+│ │ └── featureCounts/
+│ └── 04_extra_analysis/
+│ │ └── ACT/
+├── code
+│ ├── 0_gather_data.sh
+│ ├── 1_preprocessing/
+│ ├── 2_genome_assembly/
+│ │ ├── 
+│ │ └── 
+│ └── *etc.*
+└── data
+├── metadata
+│ └── sample_information.csv
+├── raw_data
+│ ├── SRR000002.fastq.gz -> #symbolic link
+│ └── SRR00001.fastq.gz ->
+└── trimmed_data
+├── SRR00001.trimmed.fastq.gz
+└── SRR00002.trimmed.fastq.gz
+etc. 
+
+```
 
 
 # References 
