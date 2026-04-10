@@ -1,6 +1,9 @@
 
 ### April 6th - 12th
 
+- Finished the [project plan](https://github.com/aljo6352/project_GA/wiki/Project-plan) first draft
+- Created the raw_data folder in my uppmax and made soft links to all the data I will use
+
 
 ### Mars 30th - April 5th 
 - **Practical accomplishments**
