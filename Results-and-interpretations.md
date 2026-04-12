@@ -23,6 +23,6 @@ I did some research into how to interpret these warnings and all the plots, e.g.
 
 Since there is no warnings for adapter sequences or over-represented sequences I am unsure about weather or not we have any adapter sequence contamination for this data, but there is indications that there is some sort of contamination when looking at the per base sequence content and the duplicaiton levels. Based on this, and the fact that we have to run trimming as part of the analyses for this project, I will trim the data and also include the ILLUMINACLIP step just in case there is some adapter sequences.
 
-####nanopore reads
+#### nanopore reads
 
 ### RNA quality check 
