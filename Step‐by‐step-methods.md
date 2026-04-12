@@ -1,3 +1,25 @@
 will probably rename this page later
 
 "A section for each analysis you run (quality control, assembly, RNA mapping, etc.) with explanations on methods you are using, the results you got, a short discussion about them, etc.")
+
+# 1. Preprocessing
+## 1.00 FastQC 
+### DNA quality check. 
+the results can be found in the output folder under [1_preprocessing/1_00_fastQC_DNA](https://github.com/aljo6352/project_GA/tree/main/analyses_outputs/1_preprocessing/1_00_fastQC_DNA). 
+We find that we have warnings for 
+- per base sequence content
+<img width="550" height="300" alt="Screenshot" src="https://github.com/user-attachments/assets/eff7f2df-2e1b-4e01-b54d-9ae64be33c17" />
+
+- sequence length distribution
+<img width="550" height="300" alt="Screenshot 2026-04-12 184840" src="https://github.com/user-attachments/assets/de747495-a615-4ca0-8ad6-74c7cc017151" />
+
+- sequence duplication levels
+<img width="550" height="300" alt="Screenshot 2026-04-12 185001" src="https://github.com/user-attachments/assets/2a2a717c-2edd-4193-984b-f081af157646" />
+
+and the rest of the statistics are good. (Images are for the R2 data but looks identical for R1.)
+
+I did some research into how to interpret these warnings and all the plots, e.g. in the [FASTQC page](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/), and some other sources (such as [this post by Michigan state university](https://rtsf.natsci.msu.edu/genomics/technical-documents/fastqc-tutorial-and-faq.aspx) and [this page by CD genomics](https://bioinfo.cd-genomics.com/quality-control-how-do-you-read-your-fastqc-results.html)). 
+
+Since there is no warnings for adapter sequences or over-represented sequences I am unsure about weather or not we have any adapter sequence contamination for this data, but there is indications that there is some sort of contamination when looking at the per base sequence content and the duplicaiton levels. Based on this, and the fact that we have to run trimming as part of the analyses for this project, I will trim the data and also include the ILLUMINACLIP step just in case there is some adapter sequences.
+
+### RNA quality check 
