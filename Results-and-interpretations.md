@@ -5,6 +5,7 @@
 # 1. Preprocessing
 ## 1.00 FastQC 
 ### DNA quality check. 
+#### Illumina reads
 the results can be found in the output folder under [1_preprocessing/1_00_fastQC_DNA](https://github.com/aljo6352/project_GA/tree/main/analyses_outputs/1_preprocessing/1_00_fastQC_DNA). 
 We find that we have warnings for 
 - per base sequence content
@@ -21,5 +22,7 @@ and the rest of the statistics are good. (Images are for the R2 data but looks i
 I did some research into how to interpret these warnings and all the plots, e.g. in the [FASTQC page](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/), and some other sources (such as [this post by Michigan state university](https://rtsf.natsci.msu.edu/genomics/technical-documents/fastqc-tutorial-and-faq.aspx) and [this page by CD genomics](https://bioinfo.cd-genomics.com/quality-control-how-do-you-read-your-fastqc-results.html)). 
 
 Since there is no warnings for adapter sequences or over-represented sequences I am unsure about weather or not we have any adapter sequence contamination for this data, but there is indications that there is some sort of contamination when looking at the per base sequence content and the duplicaiton levels. Based on this, and the fact that we have to run trimming as part of the analyses for this project, I will trim the data and also include the ILLUMINACLIP step just in case there is some adapter sequences.
+
+####nanopore reads
 
 ### RNA quality check 
