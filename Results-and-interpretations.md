@@ -4,6 +4,8 @@
 
 # 1. Preprocessing
 ## 1.00 FastQC 
+These steps were performed with FastQC v. 0.12.1 by running the scripts found [here](https://github.com/aljo6352/project_GA/tree/main/code/1_preprocessing) with the command-line prompt "sbatch [script_name]"
+
 ### DNA quality check. 
 #### Illumina reads
 the results can be found in the output folder under [1_preprocessing/1_00_fastQC_DNA](https://github.com/aljo6352/project_GA/tree/main/analyses_outputs/1_preprocessing/1_00_fastQC_DNA). 
@@ -26,6 +28,19 @@ Since there is no warnings for adapter sequences or over-represented sequences I
 #### nanopore reads
 
 ### RNA quality check 
+
+Results can be found [here](https://github.com/aljo6352/project_GA/tree/main/analyses_outputs/1_preprocessing/1_00_fastQC_RNA) and we see some common patterns from RNA data. We get fails for 
+- per base sequence content (image below is from treated, replicate 2, reverse read, but looks almost identical for all data)
+<img width="550" height="300" alt="Screenshot 2026-04-12 212740" src="https://github.com/user-attachments/assets/aeb5672a-d213-46e8-a50e-6499cb83fe05" />
+
+- sequence duplication levels
+<img width="550" height="300" alt="Screenshot 2026-04-12 212942" src="https://github.com/user-attachments/assets/aebec4cb-5f5e-4ba2-9897-ef9f63f68e47" />
+
+All of this indicates the need for trimming. 
+
+We also get warnings for 
+- per sequence GC content (even though after looking at the graph I would not consider this something to worry too much about)
+- per tile sequence quality (only for all the forward reads and not for any reverse)
 
 ## 1.1 Trimming
 
