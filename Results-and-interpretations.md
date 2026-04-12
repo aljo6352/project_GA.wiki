@@ -26,3 +26,11 @@ Since there is no warnings for adapter sequences or over-represented sequences I
 #### nanopore reads
 
 ### RNA quality check 
+
+## 1.1 Trimming
+
+### Trimming Illumina DNA data
+
+As mentioned in 1.0, we will do the ILLUMINACLIP step first.  For the adater seq, I see from the Methods section in the article by Zhou _et al._ (2023) that they used PCR-free Truseq library for adapters when generating both DNA and RNA data. We see in the [trimmomatic manual](http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf) that we should use eithe "TruSeq2-PE.fa" or "TruSeq3-PE.fa" WHICH ONE? The parameters will be the ones given in the example in the manual, which are 2:30:10. 
+
+### Trimming RNA data
