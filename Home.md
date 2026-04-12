@@ -7,7 +7,7 @@ As a result they proposed some genes important for heat stress in the species, t
 
 I will use the data obtained by Zhou *et al.*, which is both short- and long-read data from *N. japonicum* and try to replicate parts of their results. Due to time constraints I will, however, just focus on chromosome 3 of the genome.
 
-To find more detailed information about the analyses performed in this project, see the [methods](https://github.com/aljo6352/project_GA/wiki/Step%E2%80%90by%E2%80%90step-methods) page of the wiki. There is also a [weekly log](https://github.com/aljo6352/project_GA/wiki/weekly-log) page to follow my working process over the weeks. 
+To find more detailed information about the analyses performed in this project, see the [results](https://github.com/aljo6352/project_GA/wiki/Results-and-interpretations) page of the wiki. There is also a [weekly log](https://github.com/aljo6352/project_GA/wiki/weekly-log) page to follow my working process over the weeks. 
 
 
 ### Goals and Hypothesis
