@@ -46,6 +46,12 @@ We also get warnings for
 
 ### Trimming Illumina DNA data
 
-As mentioned in 1.0, we will do the ILLUMINACLIP step first.  For the adater seq, I see from the Methods section in the article by Zhou _et al._ (2023) that they used PCR-free Truseq library for adapters when generating both DNA and RNA data. We see in the [trimmomatic manual](http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf) that we should use eithe "TruSeq2-PE.fa" or "TruSeq3-PE.fa" WHICH ONE? The parameters will be the ones given in the example in the manual, which are 2:30:10. 
+As mentioned in 1.0, we will do the ILLUMINACLIP step first.  For the adater seq, I see from the Methods section in the article by Zhou _et al._ (2023) that they used PCR-free Truseq library for adapters when generating both DNA and RNA data. We see in the [trimmomatic manual](http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf) that we should use eithe "TruSeq2-PE.fa" or "TruSeq3-PE.fa". Since the data is relatively new it seems like the Truseq3 adapter is most likely what was used. If this is incorrect and poses a problem we will see this in the next QC run. The parameters will be the ones given in the example in the manual, which are 2:30:10. 
+
+As for the rest of the steps, I will use the example run, once again, from the trimmomatic manual. These are LEADING:3
+TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36. 
 
 ### Trimming RNA data
+Here we will use the same parameters as for DNA data: ILLUMINACLIP with TruSeq2-PE.fa, LEADING:3
+TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36
+
