@@ -3,6 +3,7 @@
 
 - Finished the [project plan](https://github.com/aljo6352/project_GA/wiki/Project-plan) first draft
 - Created the raw_data folder in my uppmax and made soft links to all the data I will use
+- ran FastQC for all illumina raw data and began the trimmomatic runs
 
 
 ### Mars 30th - April 5th 
