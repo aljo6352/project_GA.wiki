@@ -67,7 +67,11 @@ After trimming it does not seem like any large improvements were made, as suspre
 
 before trimming vs after trimming:
 
-<img width="550" height="300" alt="Screenshot 2026-04-15 172618" src="https://github.com/user-attachments/assets/56bcdfd5-a34a-4b0c-8faa-20d446f3aa42" />
-<img width="550" height="300" alt="Screenshot 2026-04-15 172646" src="https://github.com/user-attachments/assets/7aa2c7a2-cfc4-4ac5-b435-3eec0226cd35" />
+<img width="500" height="300" alt="Screenshot 2026-04-15 172618" src="https://github.com/user-attachments/assets/56bcdfd5-a34a-4b0c-8faa-20d446f3aa42" />
+<img width="500" height="300" alt="Screenshot 2026-04-15 172646" src="https://github.com/user-attachments/assets/7aa2c7a2-cfc4-4ac5-b435-3eec0226cd35" />
 
 But I dont think we should worry too much about this. My only question is if we used the wrong parameters for trimmomatic and it trimmed things we should have kept to have better sequence length distribution? since now it says, in base statistics, seq. length 36-150bp and before trimming it just said 150bp.
+
+# 2. Assembly of chromosome 3
+
+## 2.1 Assembly from nanopore data with Canu
