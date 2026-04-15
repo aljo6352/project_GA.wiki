@@ -1,3 +1,8 @@
+### April 13th - 19th
+
+- Finished all trimmomatic runs
+- FastQC for all trimmmed data
+- Ran canu for step 2.1
 
 ### April 6th - 12th
 
