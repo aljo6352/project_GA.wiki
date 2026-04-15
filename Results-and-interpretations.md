@@ -23,7 +23,7 @@ and the rest of the statistics are good. (Images are for the R2 data but looks i
 
 I did some research into how to interpret these warnings and all the plots, e.g. in the [FASTQC page](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/), and some other sources (such as [this post by Michigan state university](https://rtsf.natsci.msu.edu/genomics/technical-documents/fastqc-tutorial-and-faq.aspx) and [this page by CD genomics](https://bioinfo.cd-genomics.com/quality-control-how-do-you-read-your-fastqc-results.html)). 
 
-Since there is no warnings for adapter sequences or over-represented sequences I am unsure about weather or not we have any adapter sequence contamination for this data, but there is indications that there is some sort of contamination when looking at the per base sequence content and the duplicaiton levels. Based on this, and the fact that we have to run trimming as part of the analyses for this project, I will trim the data and also include the ILLUMINACLIP step just in case there is some adapter sequences.
+Since there is no warnings for adapter sequences or over-represented sequences I am unsure about weather or not we have any adapter sequence contamination for this data, but there is indications that there is some sort of contamination when looking at the per base sequence content and the duplicaiton levels. Based on this, and the fact that we have to run trimming as part of the analyses for this project, I will trim the data and also include the ILLUMINACLIP step just in case there is some adapter sequences. But in general this quality is already good. 
 
 #### nanopore reads
 
@@ -36,7 +36,7 @@ Results can be found [here](https://github.com/aljo6352/project_GA/tree/main/ana
 - sequence duplication levels
 <img width="550" height="300" alt="Screenshot 2026-04-12 212942" src="https://github.com/user-attachments/assets/aebec4cb-5f5e-4ba2-9897-ef9f63f68e47" />
 
-All of this indicates the need for trimming. 
+This indicates that we potentially need to trim. However some of the fails are expected due to this being RNA data, so if it still is not "perfect" after trimming we don't have to worry too much.  
 
 We also get warnings for 
 - per sequence GC content (even though after looking at the graph I would not consider this something to worry too much about)
@@ -46,7 +46,7 @@ We also get warnings for
 
 ### Trimming Illumina DNA data
 
-As mentioned in 1.0, we will do the ILLUMINACLIP step first.  For the adater seq, I see from the Methods section in the article by Zhou _et al._ (2023) that they used PCR-free Truseq library for adapters when generating both DNA and RNA data. We see in the [trimmomatic manual](http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf) that we should use eithe "TruSeq2-PE.fa" or "TruSeq3-PE.fa". Since the data is relatively new it seems like the Truseq3 adapter is most likely what was used. If this is incorrect and poses a problem we will see this in the next QC run. The parameters will be the ones given in the example in the manual, which are 2:30:10. 
+As mentioned in 1.0, we will do the ILLUMINACLIP step first.  For the adater seq, I see from the Methods section in the article by Zhou _et al._ (2023) that they used PCR-free Truseq library for adapters when generating both DNA and RNA data. We see in the [trimmomatic manual](http://www.usadellab.org/cms/uploads/supplementary/Trimmomatic/TrimmomaticManual_V0.32.pdf) that we should use either "TruSeq2-PE.fa" or "TruSeq3-PE.fa". Since the data is relatively new it seems like the Truseq3 adapter is most likely what was used. The parameters will be the ones given in the example in the manual, which are 2:30:10. 
 
 As for the rest of the steps, I will use the example run, once again, from the trimmomatic manual. These are LEADING:3
 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36. 
@@ -55,3 +55,10 @@ TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36.
 Here we will use the same parameters as for DNA data: ILLUMINACLIP with TruSeq2-PE.fa, LEADING:3
 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36
 
+## 1.2 FastQC after trimming
+
+### DNA illumina
+
+The quality after trimming is almost identical to before. We get the same warnings. Only noticable difference is a slightly higher per base quality towards the end of the sequences. But as mentioned before, data already looked good enough and we will continue working with this trimmed data for future steps. 
+
+### RNA 
