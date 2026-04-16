@@ -52,7 +52,7 @@ As for the rest of the steps, I will use the example run, once again, from the t
 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36. 
 
 ### Trimming RNA data
-Here we will use the same parameters as for DNA data: ILLUMINACLIP with TruSeq2-PE.fa, LEADING:3
+Here we will use the same parameters as for DNA data: ILLUMINACLIP with TruSeq3-PE.fa, LEADING:3
 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36
 
 ## 1.2 FastQC after trimming
