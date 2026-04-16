@@ -77,7 +77,9 @@ To be able to polish the assembly with Illumina reads (next step), they first ne
 
 *Output:* BAM file with aligned reads
 
-*Note:* Read [this page](https://bio-bwa.sourceforge.net/bwa.shtml#13) to decide which algorithm is appropriate (and thus also what to cite). 
+*Note:* First we generate the index file with the BWA index command. this required to choose between is and bwtsw option, based on the size of input file.
+
+Afterwards we have to choose the BWA algorithm. Reading the [tutorial](https://bio-bwa.sourceforge.net/bwa.shtml) I judge that the mem method is the best since its recommended and newer. 
 
 *est. Running time:* 1hr. 
 
