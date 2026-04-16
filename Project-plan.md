@@ -81,6 +81,10 @@ To be able to polish the assembly with Illumina reads (next step), they first ne
 
 *est. Running time:* 1hr. 
 
+#### 2.2.1 convert SAM into BAM 
+
+Use SAMtools
+
 ### 2.3 Polish with short-read data
 When we have the chromosome assembled, we can use the higher-quality short Illumina reads to polish the assembly and decrease the error rate.
  
