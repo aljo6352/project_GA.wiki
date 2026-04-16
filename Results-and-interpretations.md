@@ -80,9 +80,7 @@ Based on the results of other students we use 16m as expected genome size for ch
 
 ## 2.2 alignment of illumina to contigs with BWA
 
-First we generated the index file with the BWA index command. this required to choose between is and bwtsw option, based on the size of input file. Our input file is XXXX so we use XXX. 
 
-Afterwards we have to choose the BWA algorithm. Reading the [tutorial](https://bio-bwa.sourceforge.net/bwa.shtml) I judge that the mem method is the best since its recommended and newer. 
 
 
 
