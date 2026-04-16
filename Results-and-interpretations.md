@@ -75,7 +75,7 @@ But I dont think we should worry too much about this. My only question is if we 
 
 ## 2.1 Assembly from nanopore data with Canu
 
-Based on the results of other students we use 16m as expected genome size for chromosome 3 when running canu. 
+ 
 
 
 ## 2.2 alignment of illumina to contigs with BWA
