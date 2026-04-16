@@ -64,7 +64,8 @@ Using long-read nanopore data will provide a better first generation of the chro
 
 *Output:* FASTA file with assembled contigs + a FASTA file with the unassembled sequences (but this one will be left alone for now).
 
-*Notes:* Canu has a trimming step as part of is algorithm, but not mandatory to use. See [tutorial]( https://canu.readthedocs.io/en/latest/tutorial.html) and decide on how to do. 
+*Notes:* [tutorial]( https://canu.readthedocs.io/en/latest/tutorial.html) and decide on how to do. 
+We need an estimated genome size as a parameter. Based on the results of other students we use 16m as expected genome size for chromosome 3. (this data was not available in the article by Zhou _et al_(2023)).
 
 *est. Running time:* 18+12hrs
 
