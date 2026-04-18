@@ -37,7 +37,7 @@ The Illumina reads should be trimmed to remove adapters and low-quality reads. (
 
 *Input:* The files with R1 and R2 raw Illumina read data in FASTQ format. (.gz files are supported by Trimmomatic). Also all the 12 transcriptome files (control vs treatment, 3 replicates each, paired-end).
 
-*Note:* Run in paired-end mode. Look at results from FastQC to choose parameters. 
+*Note:* Run in paired-end mode. 
 
 *Output:* outputs four files, forward paired and unpaired, and reverse paired and unpaired. use the paired (both fw and rv) moving forward. 
 
@@ -64,10 +64,6 @@ Using long-read nanopore data will provide a better first generation of the chro
 
 *Output:* FASTA file with assembled contigs + a FASTA file with the unassembled sequences (but this one will be left alone for now).
 
-*Notes:* [tutorial]( https://canu.readthedocs.io/en/latest/tutorial.html).
-
-We need an estimated genome size as a parameter. Based on the results of other students we use 16m as expected genome size for chromosome 3. (this data was not available in the article by Zhou _et al_(2023)).
-
 *est. Running time:* 18+12hrs
 
 ### 2.2. Align short-read Illumina sequences to the assembled contigs
@@ -79,15 +75,11 @@ To be able to polish the assembly with Illumina reads (next step), they first ne
 
 *Output:* BAM file with aligned reads
 
-*Note:* First we generate the index file with the BWA index command. this required to choose between is and bwtsw option, based on the size of input file.
-
-Afterwards we have to choose the BWA algorithm. Reading the [tutorial](https://bio-bwa.sourceforge.net/bwa.shtml) I judge that the mem method is the best since its recommended and newer. 
-
 *est. Running time:* 1hr. 
 
 #### 2.2.1 convert SAM into BAM 
 
-Use SAMtools
+*software:* SAMtools (Danecek et al. 2021)
 
 ### 2.3 Polish with short-read data
 When we have the chromosome assembled, we can use the higher-quality short Illumina reads to polish the assembly and decrease the error rate.
@@ -282,6 +274,8 @@ Bolger AM, Lohse M, Usadel B. 2014. Trimmomatic: a flexible trimmer for Illumina
 Cantalapiedra CP, Hernández-Plaza A, Letunic I, Bork P, Huerta-Cepas J. 2021. eggNOG-mapper v2: Functional Annotation, Orthology Assignments, and Domain Prediction at the Metagenomic Scale. 2021.06.03.446934.
 
 Carver TJ, Rutherford KM, Berriman M, Rajandream M-A, Barrell BG, Parkhill J. 2005. ACT: the Artemis comparison tool. Bioinformatics 21: 3422–3423.
+
+Danecek P, Bonfield JK, Liddle J, Marshall J, Ohan V, Pollard MO, Whitwham A, Keane T, McCarthy SA, Davies RM, Li H. 2021. Twelve years of SAMtools and BCFtools. GigaScience 10: giab008.
 
 Dobin A, Davis CA, Schlesinger F, Drenkow J, Zaleski C, Jha S, Batut P, Chaisson M, Gingeras TR. 2013. STAR: ultrafast universal RNA-seq aligner. Bioinformatics 29: 15–21.
 
