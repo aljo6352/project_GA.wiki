@@ -2,7 +2,8 @@
 
 - Finished all trimmomatic runs
 - FastQC for all trimmmed data
-- Ran canu for step 2.1
+- Wrote code and ran steps 2.1, 2.2, 2.3
+- Restructured wiki and wrote down short methods and results from step 1 to 2.2. 
 
 ### April 6th - 12th
 
