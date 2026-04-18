@@ -17,7 +17,7 @@ Since I'll be using the exact same data it is reasonable to assume my results wi
 
 The general overview and plan of the project is presented in the [project plan wiki page](https://github.com/aljo6352/project_GA/wiki/Project-plan). 
 
-The methods, results and interpretations are presented in the wiki pages for each general phase, which are:
+The methods (software versions & explanations about input parameters, where applicable), results and interpretations (where applicable) are presented in the wiki pages for each general phase, which are:
 - [1. Preprocessing](https://github.com/aljo6352/project_GA/wiki/1.-Preprocessing) 
 - [2. Assembly and annotation of chromosome 3](https://github.com/aljo6352/project_GA/wiki/2.-Assembly-and-annotation-of-chromosome-3)
 - 3. DE analysis 
