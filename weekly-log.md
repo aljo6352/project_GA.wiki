@@ -1,8 +1,8 @@
 ### April 13th - 19th
 
-- Finished all trimmomatic runs
-- FastQC for all trimmmed data
-- Wrote code and ran steps 2.1, 2.2, 2.3
+- Finished all trimmomatic runs (step 1.1)
+- FastQC for all trimmmed data (step 1.2)
+- Wrote code for and ran: long-read assembly, BWA alignment, and asssembly polishing (steps 2.1, 2.2, 2.3)
 - Restructured wiki and wrote down short methods and results from step 1 to 2.2. 
 
 ### April 6th - 12th
