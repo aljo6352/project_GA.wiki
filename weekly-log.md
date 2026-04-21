@@ -1,3 +1,7 @@
+### April 20th - 26th
+
+- wrote code and ran RepeatModeler and RepeatMasker (step 2.4)
+
 ### April 13th - 19th
 
 - Finished all trimmomatic runs (step 1.1)
