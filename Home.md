@@ -19,9 +19,10 @@ The general overview and plan of the project is presented in the [project plan w
 
 The methods (software versions & explanations about input parameters, where applicable), results and interpretations (where applicable) are presented in the wiki pages for each general phase, which are:
 - [1. Preprocessing](https://github.com/aljo6352/project_GA/wiki/1.-Preprocessing) 
-- [2. Assembly and annotation of chromosome 3](https://github.com/aljo6352/project_GA/wiki/2.-Assembly-and-annotation-of-chromosome-3)
-- 3. DE analysis 
-- 4. Extra analysis. 
+- [2. Assembly of chromosome 3](https://github.com/aljo6352/project_GA/wiki/2.-Assembly-and-annotation-of-chromosome-3)
+- 3. Annotation of chromosome 3 
+- 4. DE analysis 
+- 5. Extra analysis. 
 
 Code for each step is found in this repository following the same structure and numbering as in this wiki.
 
