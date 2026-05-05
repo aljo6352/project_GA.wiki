@@ -1,3 +1,11 @@
+### May 4th - 10th
+
+- Annotation
+
+### April 27th - May 3rd
+
+- Ran quality check for the un-polished, polished, and masked genomes (step 2.5)
+
 ### April 20th - 26th
 
 - wrote code and ran RepeatModeler and RepeatMasker (step 2.4)
