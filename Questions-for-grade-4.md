@@ -2,15 +2,19 @@
 
 *1. How is the quality of your data?*
 
-Discussed in results section.
+--
 
 *2. What can generate the “fails” in FastQC that you observe in your data? Can these cause any problems during subsequent analyses?*
+
+--
 
 RNA data e.g. trimming. Discuss a little more and add to wiki.
 
 **Reads preprocessing**
 
 *3. How many reads have been discarded after trimming?*
+
+
 
 *4. How can this affect your future analyses and results?*
 
