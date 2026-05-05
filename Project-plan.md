@@ -157,17 +157,15 @@ To carry out the DE analysis and draw biological conclusions about what genes ar
 ### 4.1 Mapping of RNAseq data
 To see which genes are transcribed we need to map them to the genome. 
 
-*Software:* STAR (Dobin _et al._ 2013)
+*Software:* HISAT2
 
-*Input:* FASTA or FASTQ with RNAseq data from all the conditions we want to compare  + __index file(?)__
+*Input:* 
 
 *Notes:* Different run for each sample (6 runs total, because 2 conditions x 3 replicates). Use both fw and rv paired files from Trimmomatic as input for each run.
 
-Need to generate the index file first, see the [STAR manual]( https://github.com/alexdobin/STAR/blob/master/doc/STARmanual.pdf) 
-
 *Output:* BAM or SAM with mapped reads. 
 
-*est. Running time:* 30 min each run
+*est. Running time:* 
 
 ### 4.2 Counting features
 We now want to see which genes/features appear and how many times they appear in the transcriptome during the different treatments/conditions. 
@@ -286,8 +284,6 @@ Cantalapiedra CP, Hernández-Plaza A, Letunic I, Bork P, Huerta-Cepas J. 2021. e
 Carver TJ, Rutherford KM, Berriman M, Rajandream M-A, Barrell BG, Parkhill J. 2005. ACT: the Artemis comparison tool. Bioinformatics 21: 3422–3423.
 
 Danecek P, Bonfield JK, Liddle J, Marshall J, Ohan V, Pollard MO, Whitwham A, Keane T, McCarthy SA, Davies RM, Li H. 2021. Twelve years of SAMtools and BCFtools. GigaScience 10: giab008.
-
-Dobin A, Davis CA, Schlesinger F, Drenkow J, Zaleski C, Jha S, Batut P, Chaisson M, Gingeras TR. 2013. STAR: ultrafast universal RNA-seq aligner. Bioinformatics 29: 15–21.
 
 Huerta-Cepas J, Szklarczyk D, Heller D, Hernández-Plaza A, Forslund SK, Cook H, Mende DR, Letunic I, Rattei T, Jensen LJ, von Mering C, Bork P. 2019. eggNOG 5.0: a hierarchical, functionally and phylogenetically annotated orthology resource based on 5090 organisms and 2502 viruses. Nucleic Acids Research 47: D309–D314.
 
