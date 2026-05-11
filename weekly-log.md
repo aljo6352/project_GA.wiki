@@ -1,6 +1,12 @@
+### May 11th - 17th
+
+- Functional annotation (step 3.3)
+- Mapping of the replicates of RNA reads (step 4.1)
+
+
 ### May 4th - 10th
 
-- Annotation
+- Structural annotation (step 3.1 and 3.2)
 
 ### April 27th - May 3rd
 
