@@ -13,7 +13,7 @@ for RNA however, more flags were given. This may, however be normal since some o
 After RNA trimming there was also another graph now that gives a warning "sequence length distribution", which did not give a warning before. But I don't think we should worry too much about this since it is almost identical and is a result of that all sequences now are no more than 150bp exactly. 
 
 Overall, the quality of our data was pretty good already to start with :) 
---
+
 
 *2. What can generate the “fails” in FastQC that you observe in your data? Can these cause any problems during subsequent analyses?*
 
@@ -25,9 +25,15 @@ Overall, the quality of our data was pretty good already to start with :)
 
 *3. How many reads have been discarded after trimming?*
 
+Trimmomatic results: 
 
+`Input Read Pairs: 20979851 Both Surviving: 20737992 (98.85%) Forward Only Surviving: 147044 (0.70%) Reverse Only Surviving: 88048 (0.42%) Dropped: 6767 (0.03%)`
+
+Trimmomatic outputs both paired and unpaired results, and since we will move forward with the data from the paired files, this means that we will disregard all pairs that were disregarded in either forward or reverse. This means the data to continue with is the 98.85% in "both surviving". We dropped 241859 pairs. 
 
 *4. How can this affect your future analyses and results?*
+
+
 
 *5. How is the quality of your data after trimming?*
 
