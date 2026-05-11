@@ -47,15 +47,29 @@ I uses the example run from the trimmomatic manual. These are LEADING:3 TRAILING
 
 *7. What information can you get from the plots and reports given by the assembler (if you get any)?*
 
+Canu: 
+
+
+
 *8. What intermediate steps generate informative output about the assembly?*
+
+fastQC and QUAST. talk about the differences were very small
 
 *9. How many contigs do you expect? How many do you obtain?*
 
+55 from canu, after pilon tho? look up. 
+
 *10. Do you expect the same result between different assemblers, for the same data? If you tried different assemblers, what differences do you see in the result and why do you think that is?*
+
+YES. They use different algorithms that have effects on outcome. 
 
 *11. What are the k-mers? What are the problems and benefits of choosing a small or a large k-mer?*
 
+
+
 *12. Some assemblers can include a read-correction step before doing the assembly. What is this step doing?*
+
+
 
 **Assembly evaluation**
 
@@ -76,6 +90,8 @@ I uses the example run from the trimmomatic manual. These are LEADING:3 TRAILING
 **Mapping**
 
 *19. What percentage of your reads map back to your contigs? Why do you think that is?*
+
+Not many due to just one chormosome for contig assembly
 
 *20. What do you interpret from your read coverage differences across the genome?*
 
