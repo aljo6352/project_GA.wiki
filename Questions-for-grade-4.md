@@ -6,11 +6,7 @@ This was my thought process after the first QC on illumina DNA data:
 
  "Since there is no warnings for adapter sequences or over-represented sequences I am unsure about weather or not we have any adapter sequence contamination for this data, but there is indications that there is some sort of contamination when looking at the per base sequence content and the duplicaiton levels. Based on this, and the fact that we have to run trimming as part of the analyses for this project, I will trim the data and also include the ILLUMINACLIP step just in case there is some adapter sequences. But in general this quality is already good." (based on reading the [FastQC page](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/), [this post by Michigan state university](https://rtsf.natsci.msu.edu/genomics/technical-documents/fastqc-tutorial-and-faq.aspx) and [this page by CD genomics](https://bioinfo.cd-genomics.com/quality-control-how-do-you-read-your-fastqc-results.html)).
 
-The quality after trimming is almost identical to before. We get the same warnings. Only noticable difference is a slightly higher per base quality towards the end of the sequences. But as mentioned before, data already looked good enough and we will continue working with this trimmed data for future steps.
-
 for RNA however, more flags were given. This may, however be normal since some of the metrics that FastQC uses are not transferring well to RNA-seq data. This is further describe below in question 2. 
-
-After RNA trimming there was also another graph now that gives a warning "sequence length distribution", which did not give a warning before. But I don't think we should worry too much about this since it is almost identical and is a result of that all sequences now are no more than 150bp exactly. 
 
 Overall, the quality of our data was pretty good already to start with :) 
 
@@ -33,12 +29,20 @@ Trimmomatic outputs both paired and unpaired results, and since we will move for
 
 *4. How can this affect your future analyses and results?*
 
+Can improve since we removed potential contamination of adapter sequences that were not properly trimmed earlier. The removed bases can also be ones with low phred scores and thus hard to interpret since we can't be sure of them being the base we gave it. 
 
+We should not assume that it hurts our analysis to remove some data since using low quality inputs gives bad results in these types of pipelines. 
 
 *5. How is the quality of your data after trimming?*
 
+The quality after trimming is almost identical to before. We get the same warnings. Only noticable difference is a slightly higher per base quality towards the end of the sequences. But as mentioned before, data already looked good enough and we will continue working with this trimmed data for future steps.
+
+After RNA trimming there was also another graph now that gives a warning "sequence length distribution", which did not give a warning before. But I don't think we should worry too much about this since it is almost identical and is a result of that all sequences now are no more than 150bp exactly. 
+
 *6. What quality threshold did you choose for the leading/trailing/slidingwindow parameters, and why?*
- 
+
+I uses the example run from the trimmomatic manual. These are LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36.
+
 **Genome and Metagenome Assembly**
 
 *7. What information can you get from the plots and reports given by the assembler (if you get any)?*
