@@ -1,8 +1,11 @@
+### May 18th - 22nd
+
 ### May 11th - 17th
 
 - Functional annotation (step 3.3)
 - Mapping of the replicates of RNA reads (step 4.1)
-
+- Feature counting (4.2)
+- exported data to local computer to use Rstudio for step 4.3, started DEseq2 script. 
 
 ### May 4th - 10th
 
