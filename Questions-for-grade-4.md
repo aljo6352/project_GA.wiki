@@ -13,9 +13,11 @@ Overall, the quality of our data was pretty good already to start with :)
 
 *2. What can generate the “fails” in FastQC that you observe in your data? Can these cause any problems during subsequent analyses?*
 
---
+There are no fails for the DNA data. In the RNA data however, I get a fail for "per base sequence content" and "sequence duplication levels"
 
-!!**RNA data e.g. trimming. Discuss a little more and add to wiki.**
+The per base sequence content is due to RNA seq library prep, as described on many forums, e.g. https://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/3%20Analysis%20Modules/4%20Per%20Base%20Sequence%20Content.html. We see that the graph for the RNA data (posted on my wiki [here](https://github.com/aljo6352/project_GA/wiki/1.-Preprocessing#rna-quality-check-results)) matches what would be the expected error due to the bias that occur in the beginning of RNA data. This should not mean that the subsequent analysis will be bad since it is more a fault of the way FastQC is not optimalized for RNA. 
+
+The Sequence duplication levels generate a fail because the software is very sensitive here. If we compare the bad example plot and good example plot from the [FastQC documentation](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) we see that my plot is not as skewed from the good data as the fail tag may indicate. The Fail should be a warning that we may have some sequences that have been overamplified in PCR/biases in amplificaiton. This should however, once again, generate an even more skewed plot than mine so I would say it should not damage the rest of the results. 
 
 **Reads preprocessing**
 
@@ -43,21 +45,23 @@ After RNA trimming there was also another graph now that gives a warning "sequen
 
 I uses the example run from the trimmomatic manual. These are LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36.
 
+
+**DONE UNTIL HERE**
+
 **Genome and Metagenome Assembly**
 
 *7. What information can you get from the plots and reports given by the assembler (if you get any)?*
 
-Canu: 
-
+!!!!!! having troubles reading this report https://github.com/aljo6352/project_GA/blob/main/analyses_outputs/2_assembly/2_01_canu/2_01_canu.report 
 
 
 *8. What intermediate steps generate informative output about the assembly?*
 
-fastQC and QUAST. talk about the differences were very small
+fastQC and QUAST. **talk about the differences were very small**
 
 *9. How many contigs do you expect? How many do you obtain?*
 
-55 from canu, after pilon tho? look up. 
+Optimally we would like one contig for the whole chromosome, but I would not say we can realistically expect that. I obtained 55 contigs. 
 
 *10. Do you expect the same result between different assemblers, for the same data? If you tried different assemblers, what differences do you see in the result and why do you think that is?*
 
@@ -65,18 +69,25 @@ YES. They use different algorithms that have effects on outcome.
 
 *11. What are the k-mers? What are the problems and benefits of choosing a small or a large k-mer?*
 
+16mers were used by canu. Smaller Kmer sizes means more overlaps and thus more data to traverse the graph and choosing the right formation for assembly. It also leads to less computational effort due to more overlappning and identical kmers. But small kmer sizes may mean loss of short repeats such as "ATATAT" in a sequence. Larger k-mer sizes also means fewer solutions to an assembly graph. 
 
+Inspired by https://en.wikipedia.org/wiki/K-mer !!!!! 
+
+**NEED TO check more how canu actually works tho!!!!!!**
 
 *12. Some assemblers can include a read-correction step before doing the assembly. What is this step doing?*
 
-
+**NOT SURE**
 
 **Assembly evaluation**
 
 *13. How does your assembly compare with the reference assembly? What could have caused the differences?*
 
+**!!!QUESTION: how do I compare to reference assembly?**
+
 *14. Do you think your assembly is better/worse than the public one?*
  
+
 **Annotation**
 
 *15. What types of features are detected by the software? Would you trust the prediction of some features over others and why?*
@@ -91,7 +102,7 @@ YES. They use different algorithms that have effects on outcome.
 
 *19. What percentage of your reads map back to your contigs? Why do you think that is?*
 
-Not many due to just one chormosome for contig assembly
+Not many due to just one chormosome for contig assembly. 9-10 % of RNA reads for each sample were mapped.
 
 *20. What do you interpret from your read coverage differences across the genome?*
 
@@ -106,6 +117,9 @@ Not many due to just one chormosome for contig assembly
 *23. If your expression results differ from those in the published article, why could it be?*
 
 *24. How do the different samples and replicates cluster together?*
+
+<img width="500" height="300" alt="4_03_PCAplot" src="https://github.com/user-attachments/assets/26749cbe-0194-405f-8dba-05eccf15d807" />
+
 
 *25. How did you sort your differential expression results? Why?*
 
