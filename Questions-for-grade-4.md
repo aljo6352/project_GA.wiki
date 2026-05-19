@@ -52,45 +52,52 @@ I uses the example run from the trimmomatic manual. These are LEADING:3 TRAILING
 
 *7. What information can you get from the plots and reports given by the assembler (if you get any)?*
 
-!!!!!! having troubles reading this report https://github.com/aljo6352/project_GA/blob/main/analyses_outputs/2_assembly/2_01_canu/2_01_canu.report 
+**!!!!!! having troubles reading this report https://github.com/aljo6352/project_GA/blob/main/analyses_outputs/2_assembly/2_01_canu/2_01_canu.report **
 
 
 *8. What intermediate steps generate informative output about the assembly?*
 
-fastQC and QUAST. **talk about the differences were very small**
+BUSCO and QUAST. 
+
+We can see in the BUSCO reports when we compare before and after polishing with pilon that there is some differences, not huge ones but at least we see improvments have been made. 
+
+For instance we see that the completeness score has went up slightly, from 9.4% to 9.5%, complete BUSCOS has increased from 151 to 154. 
+Total length changed from 2136XXXX bp 2153XXXX bp. 
+Scaffold N50 = contig N50 which was 916Kb before polishing and 922 kb after polishing. Since the number of contigs have not changed, this is most likley a reflection of the increased total length of the assembly. This can happen since one of the things pilon does with the short read data is filling in gaps. 
+
+**WRITE ABOUT QUAST**
 
 *9. How many contigs do you expect? How many do you obtain?*
 
-Optimally we would like one contig for the whole chromosome, but I would not say we can realistically expect that. I obtained 55 contigs. 
+Optimally we would like one contig for the whole chromosome, but I would not say we can realistically expect that. I obtained 106 contigs. 
 
 *10. Do you expect the same result between different assemblers, for the same data? If you tried different assemblers, what differences do you see in the result and why do you think that is?*
 
-YES. They use different algorithms that have effects on outcome. 
+YES. They use different algorithms that have effects on outcome. Choosing the right assembly algorithm is a key step in designing an assembler, and poses questions such as what type of overlap graph to choose, how the k-mer size is chosen (even though this can be user-defined), and how decisions on unclear regions (e.g. repeats) are made. 
 
 *11. What are the k-mers? What are the problems and benefits of choosing a small or a large k-mer?*
 
-16mers were used by canu. Smaller Kmer sizes means more overlaps and thus more data to traverse the graph and choosing the right formation for assembly. It also leads to less computational effort due to more overlappning and identical kmers. But small kmer sizes may mean loss of short repeats such as "ATATAT" in a sequence. Larger k-mer sizes also means fewer solutions to an assembly graph. 
-
-Inspired by https://en.wikipedia.org/wiki/K-mer !!!!! 
-
-**NEED TO check more how canu actually works tho!!!!!!**
+16mers were used by canu. Smaller k-mer sizes means more overlaps and thus more data to traverse in the assembly graph and choosing the right formation for assembly. It also leads to less computational effort due to more overlaps and more identical k-mers. But small k-mer sizes may mean loss of short repeats such as "ATATAT" in a sequence. Larger k-mer sizes also means fewer solutions to an assembly graph (which in our case with canu, based on celera assembler, is an overlap graph). 
 
 *12. Some assemblers can include a read-correction step before doing the assembly. What is this step doing?*
 
-**NOT SURE**
+Trying to remove errors, especially important with long-read data that has high error rates. This happens either through alignment to reference genome (can be inputted in the assembly call for assemblers that do this step), or self-alignment where reads are aligned to each other which would function due to using high coverage reads when assembling. 
 
 **Assembly evaluation**
 
 *13. How does your assembly compare with the reference assembly? What could have caused the differences?*
 
-**!!!QUESTION: how do I compare to reference assembly?**
+The reference from the article by Zhou *et al.* (2019) is for the whole genome so of course the two are not directly comparable. E.g. they had a BUSCO score of 97% in the article because they had 14 chromosomes, instead of 1.
 
 *14. Do you think your assembly is better/worse than the public one?*
  
+My assembly is worse not only because it is not complete, but also due to time and experience invested to the assembly. They also performed some steps that i did not do, such as contamination control against BLAST and three total rounds of SNP and indel correction with pilon. 
 
 **Annotation**
 
 *15. What types of features are detected by the software? Would you trust the prediction of some features over others and why?*
+
+
 
 *16. How can you evaluate the quality of the obtained functional annotation?*
 
