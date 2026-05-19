@@ -1,6 +1,6 @@
-**Reads quality control**
+### Reads quality control
 
-*1. How is the quality of your data?*
+**1. How is the quality of your data?**
 
 This was my thought process after the first QC on illumina DNA data:
 
@@ -11,7 +11,7 @@ for RNA however, more flags were given. This may, however be normal since some o
 Overall, the quality of our data was pretty good already to start with :) 
 
 
-*2. What can generate the “fails” in FastQC that you observe in your data? Can these cause any problems during subsequent analyses?*
+**2. What can generate the “fails” in FastQC that you observe in your data? Can these cause any problems during subsequent analyses?**
 
 There are no fails for the DNA data. In the RNA data however, I get a fail for "per base sequence content" and "sequence duplication levels"
 
@@ -19,9 +19,9 @@ The per base sequence content is due to RNA seq library prep, as described on ma
 
 The Sequence duplication levels generate a fail because the software is very sensitive here. If we compare the bad example plot and good example plot from the [FastQC documentation](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/) we see that my plot is not as skewed from the good data as the fail tag may indicate. The Fail should be a warning that we may have some sequences that have been overamplified in PCR/biases in amplificaiton. This should however, once again, generate an even more skewed plot than mine so I would say it should not damage the rest of the results. 
 
-**Reads preprocessing**
+### Reads preprocessing
 
-*3. How many reads have been discarded after trimming?*
+**3. How many reads have been discarded after trimming?**
 
 Trimmomatic results: 
 
@@ -29,33 +29,30 @@ Trimmomatic results:
 
 Trimmomatic outputs both paired and unpaired results, and since we will move forward with the data from the paired files, this means that we will disregard all pairs that were disregarded in either forward or reverse. This means the data to continue with is the 98.85% in "both surviving". We dropped 241859 pairs. 
 
-*4. How can this affect your future analyses and results?*
+**4. How can this affect your future analyses and results?**
 
 Can improve since we removed potential contamination of adapter sequences that were not properly trimmed earlier. The removed bases can also be ones with low phred scores and thus hard to interpret since we can't be sure of them being the base we gave it. 
 
 We should not assume that it hurts our analysis to remove some data since using low quality inputs gives bad results in these types of pipelines. 
 
-*5. How is the quality of your data after trimming?*
+**5. How is the quality of your data after trimming?**
 
 The quality after trimming is almost identical to before. We get the same warnings. Only noticable difference is a slightly higher per base quality towards the end of the sequences. But as mentioned before, data already looked good enough and we will continue working with this trimmed data for future steps.
 
 After RNA trimming there was also another graph now that gives a warning "sequence length distribution", which did not give a warning before. But I don't think we should worry too much about this since it is almost identical and is a result of that all sequences now are no more than 150bp exactly. 
 
-*6. What quality threshold did you choose for the leading/trailing/slidingwindow parameters, and why?*
+**6. What quality threshold did you choose for the leading/trailing/slidingwindow parameters, and why?**
 
 I uses the example run from the trimmomatic manual. These are LEADING:3 TRAILING:3 SLIDINGWINDOW:4:15 MINLEN:36.
 
+### Genome and Metagenome Assembly
 
-**DONE UNTIL HERE**
-
-**Genome and Metagenome Assembly**
-
-*7. What information can you get from the plots and reports given by the assembler (if you get any)?*
+**7. What information can you get from the plots and reports given by the assembler (if you get any)?**
 
 **!!!!!! having troubles reading this report https://github.com/aljo6352/project_GA/blob/main/analyses_outputs/2_assembly/2_01_canu/2_01_canu.report **
 
 
-*8. What intermediate steps generate informative output about the assembly?*
+**8. What intermediate steps generate informative output about the assembly?**
 
 BUSCO and QUAST. 
 
@@ -67,69 +64,75 @@ Scaffold N50 = contig N50 which was 916Kb before polishing and 922 kb after poli
 
 **WRITE ABOUT QUAST**
 
-*9. How many contigs do you expect? How many do you obtain?*
+!!!//
+
+**9. How many contigs do you expect? How many do you obtain?**
 
 Optimally we would like one contig for the whole chromosome, but I would not say we can realistically expect that. I obtained 106 contigs. 
 
-*10. Do you expect the same result between different assemblers, for the same data? If you tried different assemblers, what differences do you see in the result and why do you think that is?*
+**10. Do you expect the same result between different assemblers, for the same data? If you tried different assemblers, what differences do you see in the result and why do you think that is?**
 
 YES. They use different algorithms that have effects on outcome. Choosing the right assembly algorithm is a key step in designing an assembler, and poses questions such as what type of overlap graph to choose, how the k-mer size is chosen (even though this can be user-defined), and how decisions on unclear regions (e.g. repeats) are made. 
 
-*11. What are the k-mers? What are the problems and benefits of choosing a small or a large k-mer?*
+**11. What are the k-mers? What are the problems and benefits of choosing a small or a large k-mer?**
 
 16mers were used by canu. Smaller k-mer sizes means more overlaps and thus more data to traverse in the assembly graph and choosing the right formation for assembly. It also leads to less computational effort due to more overlaps and more identical k-mers. But small k-mer sizes may mean loss of short repeats such as "ATATAT" in a sequence. Larger k-mer sizes also means fewer solutions to an assembly graph (which in our case with canu, based on celera assembler, is an overlap graph). 
 
-*12. Some assemblers can include a read-correction step before doing the assembly. What is this step doing?*
+**12. Some assemblers can include a read-correction step before doing the assembly. What is this step doing?**
 
 Trying to remove errors, especially important with long-read data that has high error rates. This happens either through alignment to reference genome (can be inputted in the assembly call for assemblers that do this step), or self-alignment where reads are aligned to each other which would function due to using high coverage reads when assembling. 
 
-**Assembly evaluation**
+### Assembly evaluation
 
-*13. How does your assembly compare with the reference assembly? What could have caused the differences?*
+**13. How does your assembly compare with the reference assembly? What could have caused the differences?**
 
 The reference from the article by Zhou *et al.* (2019) is for the whole genome so of course the two are not directly comparable. E.g. they had a BUSCO score of 97% in the article because they had 14 chromosomes, instead of 1.
 
-*14. Do you think your assembly is better/worse than the public one?*
+**14. Do you think your assembly is better/worse than the public one?**
  
 My assembly is worse not only because it is not complete, but also due to time and experience invested to the assembly. They also performed some steps that i did not do, such as contamination control against BLAST and three total rounds of SNP and indel correction with pilon. 
 
-**Annotation**
+### Annotation
 
-*15. What types of features are detected by the software? Would you trust the prediction of some features over others and why?*
+**15. What types of features are detected by the software? Would you trust the prediction of some features over others and why?**
 
 
 
-*16. How can you evaluate the quality of the obtained functional annotation?*
+**16. How can you evaluate the quality of the obtained functional annotation?**
 
-*17. How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ?*
+**17. How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ?**
 
-*18. How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem?*
+**18. How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem?**
  
-**Mapping**
+### Mapping
 
-*19. What percentage of your reads map back to your contigs? Why do you think that is?*
+**19. What percentage of your reads map back to your contigs? Why do you think that is?**
 
 Not many due to just one chormosome for contig assembly. 9-10 % of RNA reads for each sample were mapped.
 
-*20. What do you interpret from your read coverage differences across the genome?*
+**20. What do you interpret from your read coverage differences across the genome?**
 
-*21. Do you see big differences between replicates?*
+**21. Do you see big differences between replicates?**
  
-**Read counting**
+### Read counting
 
-*22. What is the distribution of the counts per gene (plot a histogram of read counts per gene)? Are most genes expressed? How many counts would indicate that a gene is expressed?*
+**22. What is the distribution of the counts per gene (plot a histogram of read counts per gene)? Are most genes expressed? How many counts would indicate that a gene is expressed?**
  
-**Expression analyses**
+### Expression analyses
 
-*23. If your expression results differ from those in the published article, why could it be?*
+**23. If your expression results differ from those in the published article, why could it be?**
 
-*24. How do the different samples and replicates cluster together?*
+**24. How do the different samples and replicates cluster together?**
 
 <img width="500" height="300" alt="4_03_PCAplot" src="https://github.com/user-attachments/assets/26749cbe-0194-405f-8dba-05eccf15d807" />
 
 
-*25. How did you sort your differential expression results? Why?*
+**25. How did you sort your differential expression results? Why?**
 
-*26. Do you need a normalization step? What would you normalize against? Does DESeq do it?*
+**26. Do you need a normalization step? What would you normalize against? Does DESeq do it?**
 
-*27. What would you do to increase the statistical power of your expression analysis?*
+No, DEseq assumes the data has not been normalized. This is because we cannot normalize against total reads since we may have more reads from one sample than another. If we were to compare wihtin-sample expression we could normalize. Otherwise the Deseq2 library uses relative log expression, which is a method to scale the counts in reference to how large the samples total data is. 
+
+**27. What would you do to increase the statistical power of your expression analysis?**
+
+Adding more replicates. **ANYTHING ELSE?**
