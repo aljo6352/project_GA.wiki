@@ -49,7 +49,8 @@ I uses the example run from the trimmomatic manual. These are LEADING:3 TRAILING
 
 **7. What information can you get from the plots and reports given by the assembler (if you get any)?**
 
-**!!!!!! having troubles reading this report https://github.com/aljo6352/project_GA/blob/main/analyses_outputs/2_assembly/2_01_canu/2_01_canu.report **
+We get a [report](https://github.com/aljo6352/project_GA/blob/main/analyses_outputs/2_assembly/2_01_canu/2_01_canu.report) form canu that shows the distribution of how often a certain number of identical k-mers appears. We can see that when it first tried using 16-mers most k-mers appeared a few to about 20 times. When 22-mers were used we get another "peak" where many k-mers have 20-50 occurences.  
+The report tells us that the final assembly is based on the 22mers, and that we have 55 contigs and additionally 51 bubbles, which in further analysis will be treated as a total of 106 contigs. 
 
 
 **8. What intermediate steps generate informative output about the assembly?**
@@ -62,9 +63,9 @@ For instance we see that the completeness score has went up slightly, from 9.4% 
 Total length changed from 2136XXXX bp 2153XXXX bp. 
 Scaffold N50 = contig N50 which was 916Kb before polishing and 922 kb after polishing. Since the number of contigs have not changed, this is most likley a reflection of the increased total length of the assembly. This can happen since one of the things pilon does with the short read data is filling in gaps. 
 
-**WRITE ABOUT QUAST**
+for QUAST we get more information about the NX values and the lenght distribution of the contigs, i.e. this plot: 
+<img width="800" height="400" alt="Screenshot 2026-05-19 204539" src="https://github.com/user-attachments/assets/de2d38c0-61c8-471f-a81e-4d044a847407" />
 
-!!!//
 
 **9. How many contigs do you expect? How many do you obtain?**
 
@@ -76,7 +77,7 @@ YES. They use different algorithms that have effects on outcome. Choosing the ri
 
 **11. What are the k-mers? What are the problems and benefits of choosing a small or a large k-mer?**
 
-16mers were used by canu. Smaller k-mer sizes means more overlaps and thus more data to traverse in the assembly graph and choosing the right formation for assembly. It also leads to less computational effort due to more overlaps and more identical k-mers. But small k-mer sizes may mean loss of short repeats such as "ATATAT" in a sequence. Larger k-mer sizes also means fewer solutions to an assembly graph (which in our case with canu, based on celera assembler, is an overlap graph). 
+22mers were used by canu. Smaller k-mer sizes means more overlaps and thus more data to traverse in the assembly graph and choosing the right formation for assembly. It also leads to less computational effort due to more overlaps and more identical k-mers. But small k-mer sizes may mean loss of short repeats such as "ATATAT" in a sequence. Larger k-mer sizes also means fewer solutions to an assembly graph (which in our case with canu, based on celera assembler, is an overlap graph). 
 
 **12. Some assemblers can include a read-correction step before doing the assembly. What is this step doing?**
 
@@ -92,10 +93,11 @@ The reference from the article by Zhou *et al.* (2019) is for the whole genome s
  
 My assembly is worse not only because it is not complete, but also due to time and experience invested to the assembly. They also performed some steps that i did not do, such as contamination control against BLAST and three total rounds of SNP and indel correction with pilon. 
 
+**PRETTY MUCH DONE UNTIL HERE**
+
 ### Annotation
 
 **15. What types of features are detected by the software? Would you trust the prediction of some features over others and why?**
-
 
 
 **16. How can you evaluate the quality of the obtained functional annotation?**
