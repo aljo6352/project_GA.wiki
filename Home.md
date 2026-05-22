@@ -13,11 +13,19 @@ The main goal is to re-assemble chromosome 3 of *N. japonicum* and perform a dif
 
 Since I'll be using the exact same data it is reasonable to assume my results will at least somewhat overlap with the results presented in the article. 
 
-**[add expected length of chr 3, genes found by DE, other general patterns, what may be missed due to just chr. 3, etc.]**
-
+In the article the found that 37% of the total gene set was differently expressed between control and treatment. This is for the whole genome and may vary alot between chromosomes, but I would at least expect a decently large amount of genes to be differently expressed. However, this percentage can also be affected by poor annotation and depend on thresholds for differently expressed genes. 
 
 ### Results and discussion
--Any general thoughts, discussions, speculation, etc. that you may have about the project and your overall results
+
+#### Assembly and annotation of chromosome 3
+
+In my analysis I managed to assemble chromosome 3 of the *N. japonicum* genome into 106 contigs. T
+
+#### Differential expression during heat stress
+
+<img width="700" height="400" alt="4_03_volcanoplot" src="https://github.com/user-attachments/assets/3950d047-6281-484a-952a-cb6a92174e85" />
+
+The main pattern I see in this plot is that there are more strongly upregulated genes in the treatment than strongly downreugulated. This is true both in the padj axis and the log2FC axis. This could be interpreted as that *N. japonicum* has genes that are specifically good for heat stress. There are of course genes that seem to be downregulated quite a lot during heat stress as well, but the over-representation of genes on the extreme upregulation indicates that activating these are a response to heat and maybe these genes are of interest for understanding heat resistance in plants.
 
 - more upregulated genes than downreg.
 - IVG snapshot of g108 and discussion + maybe more genes ?
