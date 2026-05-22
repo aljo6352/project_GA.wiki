@@ -23,18 +23,13 @@ Most results and their interpretations are in respective pages for their analysi
 
 In my analysis I managed to assemble chromosome 3 of the *N. japonicum* genome into 106 contigs. The quality of the assembly is hard to decide due to only one chromosome being there, but from the clues that we have 106 contigs of which 51 are bubbels means that we are very far from the goal of a single whole assembled chromosome. 
 
-The chromosome was annotated to have 
+The chromosome was annotated to have 3269 genes based on structural annotation but only 1146 of these matched sequences with a described function. 
 
 #### Differential expression during heat stress
 
-<img width="700" height="400" alt="4_03_volcanoplot" src="https://github.com/user-attachments/assets/3950d047-6281-484a-952a-cb6a92174e85" />
+We see that 254 genes are differently expressed between treatment and sample at a significance of padj<0.05 and log2Foldchange > 2. If we look at the volcano plot we also  see that there are more strongly upregulated genes in the treatment than strongly downreugulated. This could be interpreted as that *N. japonicum* has genes that are specifically good for heat stress. The over-representation of genes on the upregulation indicates that activating these are a response to heat and maybe these genes are of interest for understanding heat resistance in plants.
 
-The main pattern I see in this plot is that there are more strongly upregulated genes in the treatment than strongly downreugulated. This is true both in the padj axis and the log2FC axis. This could be interpreted as that *N. japonicum* has genes that are specifically good for heat stress. There are of course genes that seem to be downregulated quite a lot during heat stress as well, but the over-representation of genes on the extreme upregulation indicates that activating these are a response to heat and maybe these genes are of interest for understanding heat resistance in plants.
-
-- more upregulated genes than downreg.
-- IVG snapshot of g108 and discussion + maybe more genes ?
-- GO terms for some upregulated genes. 
-
+<img width="500" height="300" alt="4_03_volcanoplot" src="https://github.com/user-attachments/assets/3950d047-6281-484a-952a-cb6a92174e85" />
 
 ## Wiki structure
 
