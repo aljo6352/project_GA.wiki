@@ -145,8 +145,24 @@ Note, however, that these regions that are very contrasting between replicates m
 
 **22. What is the distribution of the counts per gene (plot a histogram of read counts per gene)? Are most genes expressed? How many counts would indicate that a gene is expressed?**
 
+<img width="600" height="400" alt="4_02_countspergene" src="https://github.com/user-attachments/assets/4fa7e44b-ee5f-48b8-91f5-359637cfca64" />
 
- 
+If a gene is expressed is relative, e.g. between control and treated samples. But what we do see is that many genes are actually not expressed at all with a count of 0, this is true for 1200-1400 genes per sample. 
+
+`sample | genes with 0 counts`
+
+`control1    1358 `
+
+`treated1    1224 `
+
+`control2    1304 `
+
+`treated2    1394 `
+
+`control3    1270 `
+
+`treated3    1273`
+
 ### Expression analyses
 
 **23. If your expression results differ from those in the published article, why could it be?**
