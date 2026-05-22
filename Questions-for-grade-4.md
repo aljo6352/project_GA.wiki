@@ -99,12 +99,26 @@ My assembly is worse not only because it is not complete, but also due to time a
 
 **15. What types of features are detected by the software? Would you trust the prediction of some features over others and why?**
 
+BRAKER detects transcripts, coding sequences, introns, exons, start/stop-codons and mRNA, as outputted in the braker.gtf file. 
+
+None of these features is 100% trustworthy due to the nature of eukaryotic protein processing. The program looks for typical patterns of these features, such as low complexity regions, short repeats, known promotors and binding sites for RNA polymerase. Combined with RNA-seq data. The RNA data can help build confidence in where a start and stop codon is, and the overall positions of genes (except for the genes which are not expressed at the time of the RNA sequencing). The transcripts are maybe less trustworthy, since we don´t know if there will be more processing before they become a mature protein, and presumably we want to know the transcripts to be able to infer protein function. 
 
 **16. How can you evaluate the quality of the obtained functional annotation?**
 
+**idk ?  looking at the file?? no wth!! differencesbetween braker and eggnog file?**
+
 **17. How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ?**
 
+**how to get the data from authors what do they mean by features of each kind**
+
 **18. How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem?**
+
+I think these are the around 4500 genes that are predicted by BRAKER (total 5722 transcripts predicted) but not annotated by eggnog (total 1146 annotated predicted genes) since the eggnog documentation says the following:
+"Entirely uninformative annotations (based on a list including such descriptions as "no annotation available" or "hypothetical protein") are discarded." (http://eggnog5.embl.de/#/app/methods ). 
+
+However, this says the discrepancy also could reflect that there is no annotation for this sequence. This could be due to the nature of eukaryotic protein processing in the cell. The BRAKER software looks for patterns of what is a coding region but cannot know how it would be spliced and further processed before being a mature protein. The GO annotations for proteins are based on the mature protein. For the situation which there is a match but it is for a "hypothetical protein", this is because there is a lack of experimental evidence for this protein and its function, but based on patterns of what makes a seuqence a protein-coding one, this sequence has been predicted to be a protein before and now has a high enough sequence similarity to the one found in my assembly. 
+
+This problem is a reflection of how we need more experimental evidence. I think the best way to tackle it is either being very careful with interpreting these functions in e.g. differential expression analysis, or doing what eggnog does, which is remove them from the data. So it depends a bit on what you are using the annotation files for. Either way it is still good practice to keep track of which regions that are structurally predicted to be proteins, but lack a proven function. 
  
 ### Mapping
 
@@ -114,11 +128,24 @@ Not many due to just one chormosome for contig assembly. 9-10 % of RNA reads for
 
 **20. What do you interpret from your read coverage differences across the genome?**
 
+Some of the contigs have relativley extreme coverage differences, such as in this region: 
+<img width="700" height="221" alt="Screenshot 2026-05-22 024232" src="https://github.com/user-attachments/assets/393290b9-1483-46c9-a3d3-aa5c18219128" />
+
+Which I don't find too wierd since a lot of eukaryotic genomes, and especially plants, are non-coding regions. There is of course going to be large segments with no mapped reads. There is also going to be more reads in an area within the coding region, even though the coverage is going to not go from 0 to very high in a few bases, due to the mapped reads being differently processed at the time of the RNAseq. 
+
 **21. Do you see big differences between replicates?**
+
+Based on looking through a lot of the contigs in IGV between control and treated, and then between the different controls, I would not say that there is a huge difference between the replicates. Small differences occur but alot of it is very similar. There are, however, some exeptions, such as this region (here shown between two controls): 
+
+<img width="700" height="400" alt="igv_snapshot_1" src="https://github.com/user-attachments/assets/319f4ffb-3457-4b46-b8ef-35b2e30e880c" />
+
+Note, however, that these regions that are very contrasting between replicates may be explained by incorrect mapping, since this is a region with reads with a map quality score of 1 or 0, and it is not even mapped to a location that braker annotated as a gene. 
  
 ### Read counting
 
 **22. What is the distribution of the counts per gene (plot a histogram of read counts per gene)? Are most genes expressed? How many counts would indicate that a gene is expressed?**
+
+
  
 ### Expression analyses
 
@@ -127,7 +154,6 @@ Not many due to just one chormosome for contig assembly. 9-10 % of RNA reads for
 **24. How do the different samples and replicates cluster together?**
 
 <img width="500" height="300" alt="4_03_PCAplot" src="https://github.com/user-attachments/assets/26749cbe-0194-405f-8dba-05eccf15d807" />
-
 
 **25. How did you sort your differential expression results? Why?**
 
