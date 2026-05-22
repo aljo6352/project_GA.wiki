@@ -17,9 +17,13 @@ In the article the found that 37% of the total gene set was differently expresse
 
 ### Results and discussion
 
+Most results and their interpretations are in respective pages for their analysis, this is just a general overview. 
+
 #### Assembly and annotation of chromosome 3
 
-In my analysis I managed to assemble chromosome 3 of the *N. japonicum* genome into 106 contigs. T
+In my analysis I managed to assemble chromosome 3 of the *N. japonicum* genome into 106 contigs. The quality of the assembly is hard to decide due to only one chromosome being there, but from the clues that we have 106 contigs of which 51 are bubbels means that we are very far from the goal of a single whole assembled chromosome. 
+
+The chromosome was annotated to have 
 
 #### Differential expression during heat stress
 
