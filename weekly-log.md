@@ -1,5 +1,12 @@
 ### May 18th - 22nd
 
+- DE analysis
+- plots and restructure of tables to interpret results in R. 
+- ACT run (step 5.1)
+- Visualization with IGV, ART, and tablet (explored a lot) 
+- Tried to do enrichment analysis for days, but failed :(
+- Rewrote home page for wiki, answered questions for grade 4, polished each step's wiki page. 
+
 ### May 11th - 17th
 
 - Functional annotation (step 3.3)
