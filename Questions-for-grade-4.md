@@ -186,6 +186,8 @@ The amount of differently expressed genes (in percentage) is drastically differe
 
 <img width="500" height="300" alt="4_03_PCAplot" src="https://github.com/user-attachments/assets/26749cbe-0194-405f-8dba-05eccf15d807" />
 
+We see that the biggest separation in our data set is found between control and treatment groups, as seen in the first principal component that captures 59% of the variation. There is also a lot of separation in PC2 between one of the control samples, but I still would say that this plots tells us that the differential expression analysis will mostly capture the genes that separates the two treatments.
+
 **25. How did you sort your differential expression results? Why?**
 
 adjusted p-value threshold: 0.05 log2fold threshold: 2. This value was decided upon based on my background knowledge, some common values found in other analyses online, with some guidance from [this](https://biostatsquid.com/choose-thresholds-for-dge-analysis/) post. It seems like most DE analyses uses a log2fold threshold of 0.5 - 2, representing about 1.5 to 4-fold increase in the treated group. Since we only had three replicates and are not too worried about missing some genes that may or may not differ too much, I decided that the more stringent threshold was the way to go. I also tried some different thresholds and saw how this looked in the volcano plot and saw no indication that the lower log2FC values would make more natural splits in the data.
@@ -196,4 +198,4 @@ No, DEseq assumes the data has not been normalized. This is because we cannot no
 
 **27. What would you do to increase the statistical power of your expression analysis?**
 
-Adding more replicates.
+Adding more replicates is the main thing here. Potentially we could also lower pvalue but without more replicates this will lead to very few genes to compare if a further analysis such as enrichment analysis was performed. 
