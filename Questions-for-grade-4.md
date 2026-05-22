@@ -173,6 +173,8 @@ If a gene is expressed is relative, e.g. between control and treated samples. Bu
 
 **25. How did you sort your differential expression results? Why?**
 
+adjusted p-value threshold: 0.05 log2fold threshold: 2. This value was decided upon based on my background knowledge, some common values found in other analyses online, with some guidance from [this](https://biostatsquid.com/choose-thresholds-for-dge-analysis/) post. It seems like most DE analyses uses a log2fold threshold of 0.5 - 2, representing about 1.5 to 4-fold increase in the treated group. Since we only had three replicates and are not too worried about missing some genes that may or may not differ too much, I decided that the more stringent threshold was the way to go. I also tried some different thresholds and saw how this looked in the volcano plot and saw no indication that the lower log2FC values would make more natural splits in the data.
+
 **26. Do you need a normalization step? What would you normalize against? Does DESeq do it?**
 
 No, DEseq assumes the data has not been normalized. This is because we cannot normalize against total reads since we may have more reads from one sample than another. If we were to compare wihtin-sample expression we could normalize. Otherwise the Deseq2 library uses relative log expression, which is a method to scale the counts in reference to how large the samples total data is. 
