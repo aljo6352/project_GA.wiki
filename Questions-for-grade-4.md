@@ -93,8 +93,6 @@ The reference from the article by Zhou *et al.* (2019) is for the whole genome s
  
 My assembly is worse not only because it is not complete, but also due to time and experience invested to the assembly. They also performed some steps that i did not do, such as contamination control against BLAST and three total rounds of SNP and indel correction with pilon. 
 
-**PRETTY MUCH DONE UNTIL HERE**
-
 ### Annotation
 
 **15. What types of features are detected by the software? Would you trust the prediction of some features over others and why?**
@@ -109,11 +107,24 @@ We can compare it with the structural annotation and see how many were not inclu
 
 **17. How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ?**
 
+There is a total of 125358 features annotated in the braker.gtf file, and they are:
 
+| genes     | 3269     |
+| transcripts | 5722 |
+| CDS | 35926 |
+| exons | 35926 |
+| introns | 30228 | 
+| mRNA | 2879 |
+| start_codon | 5699 |
+| stop_codon |  5709 | 
+
+All these values were extracted by using Rstudio, after loading the braker.gtf file and adding a header where the feature type was in column "what", i ran
+braker_FEATURE <- brakergtf[grepl('feature', brakergtf$what),] 
+and looked at the size of the braker_FEATURE variable, for each feature. 
 
 **18. How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem?**
 
-I think these are the around 4500 genes that are predicted by BRAKER (total 5722 transcripts predicted) but not annotated by eggnog (total 1146 annotated predicted genes) since the eggnog documentation says the following:
+I think these are the around 2000 genes that are predicted by BRAKER (total 3269 genes predicted) but not annotated by eggnog (total 1146 annotated predicted genes) since the eggnog documentation says the following:
 "Entirely uninformative annotations (based on a list including such descriptions as "no annotation available" or "hypothetical protein") are discarded." (http://eggnog5.embl.de/#/app/methods ). 
 
 However, this says the discrepancy also could reflect that there is no annotation for this sequence. This could be due to the nature of eukaryotic protein processing in the cell. The BRAKER software looks for patterns of what is a coding region but cannot know how it would be spliced and further processed before being a mature protein. The GO annotations for proteins are based on the mature protein. For the situation which there is a match but it is for a "hypothetical protein", this is because there is a lack of experimental evidence for this protein and its function, but based on patterns of what makes a seuqence a protein-coding one, this sequence has been predicted to be a protein before and now has a high enough sequence similarity to the one found in my assembly. 
