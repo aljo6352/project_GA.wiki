@@ -9,7 +9,7 @@ I will use the data obtained by Zhou *et al.*, which is both short- and long-rea
 
 ### Goals and Hypothesis
 
-The main goal is to re-assemble chromosome 3 of *N. japonicum* and perform a differential expression analysis based on the time-points during the heat treatment performed by Zhou *et al.* (2019). If there is time, I would like to also perform a syntety comparison with the genome of *Ceratodon purpureus*. 
+The main goal is to re-assemble chromosome 3 of *N. japonicum* and perform a differential expression analysis based on the time-points during the heat treatment performed by Zhou *et al.* (2019). If there is time, I would like to also analyze which functions these genes have in terms of GO tags. Also i want to perform a syntety comparison with the genome of *Ceratodon purpureus*. 
 
 Since I'll be using the exact same data it is reasonable to assume my results will at least somewhat overlap with the results presented in the article. 
 
