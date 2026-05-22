@@ -31,6 +31,8 @@ We see that 254 genes are differently expressed between treatment and sample at 
 
 <img width="500" height="300" alt="4_03_volcanoplot" src="https://github.com/user-attachments/assets/3950d047-6281-484a-952a-cb6a92174e85" />
 
+We also note that only 254 out of the 3269 (predicted) genes in our samples are differently expressed, which is a drastic difference between the 37% value from the article. 
+
 ## Wiki structure
 
 The general overview and plan of the project is presented in the [project plan wiki page](https://github.com/aljo6352/project_GA/wiki/Project-plan). 
