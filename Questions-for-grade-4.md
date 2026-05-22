@@ -105,11 +105,11 @@ None of these features is 100% trustworthy due to the nature of eukaryotic prote
 
 **16. How can you evaluate the quality of the obtained functional annotation?**
 
-**idk ?  looking at the file?? no wth!! differencesbetween braker and eggnog file?**
+We can compare it with the structural annotation and see how many were not included in the functional annotation file.
 
 **17. How many features of each kind are detected in your contigs? Do you detect the same number of features as the authors? How do they differ?**
 
-**how to get the data from authors what do they mean by features of each kind**
+
 
 **18. How many genes are annotated as ‘hypothetical protein’? Why is that so? How would you tackle that problem?**
 
@@ -167,6 +167,8 @@ If a gene is expressed is relative, e.g. between control and treated samples. Bu
 
 **23. If your expression results differ from those in the published article, why could it be?**
 
+The amount of differently expressed genes (in percentage) is drastically different as described in my [differential expression results](https://github.com/aljo6352/project_GA/wiki/4.-Differential-Expression#number-of-up--and-downregulated-genes). This could be due to lacking annotations found by BRAKER or because the frequencies of heat-stress response genes is lower on chromosome 3 than the whole genome. 
+
 **24. How do the different samples and replicates cluster together?**
 
 <img width="500" height="300" alt="4_03_PCAplot" src="https://github.com/user-attachments/assets/26749cbe-0194-405f-8dba-05eccf15d807" />
@@ -181,4 +183,4 @@ No, DEseq assumes the data has not been normalized. This is because we cannot no
 
 **27. What would you do to increase the statistical power of your expression analysis?**
 
-Adding more replicates. **ANYTHING ELSE?**
+Adding more replicates.
