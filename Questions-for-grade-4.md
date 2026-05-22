@@ -109,6 +109,8 @@ We can compare it with the structural annotation and see how many were not inclu
 
 There is a total of 125358 features annotated in the braker.gtf file, and they are:
 
+| feature | occurances |
+| -------- | --------- |
 | genes     | 3269     |
 | transcripts | 5722 |
 | CDS | 35926 |
