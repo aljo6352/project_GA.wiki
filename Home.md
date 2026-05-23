@@ -33,6 +33,8 @@ We see that 254 genes are differently expressed between treatment and sample at 
 
 We also note that only 254 out of the 3269 (predicted) genes in our samples are differently expressed, which is a drastic difference between the 37% value from the article. 
 
+I also looked into the function of two of the differentially expressed genes, which is discussed at the end of the [differential expression page](https://github.com/aljo6352/project_GA/wiki/4.-Differential-Expression)
+
 ## Wiki structure
 
 The general overview and plan of the project is presented in the [project plan wiki page](https://github.com/aljo6352/project_GA/wiki/Project-plan). 
